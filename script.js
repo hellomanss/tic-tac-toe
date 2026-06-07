@@ -33,6 +33,7 @@ boxes.forEach((box) =>{
         box.disabled = true;
 
         checkWinner();
+        checkDraw();
     })
 })
 
@@ -53,6 +54,8 @@ const checkWinner = () => {
             disablebox();
             showWinner(pos1);
         }
+
+
     }
 };
 
@@ -80,3 +83,18 @@ const enablebox = () => {
 
 resetBtn.addEventListener("click",resetGame);
 newBtn.addEventListener("click",resetGame);
+
+const checkDraw = () => {
+    let draw=1;
+    for(let box of boxes){
+        if(box.innerText==""){
+            draw=0;
+
+        }
+    }
+    if(draw==1){
+    msg.innerText=`It's a DRAW`;
+    msgcont.classList.remove("hide");
+
+    }
+}
